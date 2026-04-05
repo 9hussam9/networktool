@@ -1,8 +1,10 @@
-# Nätverksverktyg - Jämförelse mellan C och Python
+# 🌐 Nätverksverktyg (C vs. Python)
 
-Detta projekt är ett enkelt nätverksverktyg som validerar IP-adresser och portar. Syftet är att se hur samma logik implementeras i ett lågnivåspråk (C) och ett högnivåspråk (Python).
+Detta projekt testar hur man kollar IP-adresser och portar i två olika språk: **C** och **Python**.
 
-## Hur man kör programmen
+---
+
+## 🚀 Hur man kör programmen
 
 ### Python
 `python3 networktool.py`
@@ -11,11 +13,23 @@ Detta projekt är ett enkelt nätverksverktyg som validerar IP-adresser och port
 `gcc networktool.c -o networktool`
 `./networktool`
 
-## Reflektion
+---
 
-### Skillnader i implementering
-I Python var det väldigt smidigt att hantera strängar och listor. Med `.split('.')` och `.append()` sköter språket minneshanteringen automatiskt. I C var jag tvungen att vara mycket mer noggrann. Jag använde `sscanf` för att tolka strängar och var tvungen att skapa en fast array för loggen i förväg.
+## 🔍 Vad är skillnaden?
 
-### Begränsningar och möjligheter
-* **C:** Ger mer kontroll men är "oförlåtande". Om man glömmer en variabel eller gör fel med `scanf` kan hela programmet bete sig märkligt.
-* **Python:** Mycket snabbare att skriva, men man ser inte vad som händer "under huven" på samma sätt som i C.
+### 1. Skriva koden (Syntax)
+* **Python:** Det är som att skriva vanlig engelska. Jag använde `split('.')` för att dela upp siffror snabbt. Det är enkelt och går fort.
+* **C:** Det är mycket svårare. Jag var tvungen att använda `sscanf` och tecken som `&` och `%d`. Man måste vara jättenoga med varje liten punkt.
+
+### 2. Minne och Listor
+* **Python:** Sköter sig självt. Om jag vill spara något i en lista växer den automatiskt.
+* **C:** Jag måste berätta för datorn exakt hur mycket plats jag behöver i förväg (t.ex. `char log[100][50]`). Om jag sparar för mycket kraschar programmet.
+
+### 3. Köra koden
+* **Python:** Man bara kör filen direkt.
+* **C:** Man måste först "kompilera" koden (göra om den till en exe-fil) innan den går att använda.
+
+---
+
+## 🧠 Min tanke
+Python är bäst när man vill bygga något snabbt och enkelt. C är bättre om man vill ha total kontroll och förstå exakt hur datorn jobbar "under huven". Det var kul att se hur samma logik ser så olika ut i de två språken.
