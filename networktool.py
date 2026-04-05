@@ -1,3 +1,8 @@
+# Författare: Hussam Naji
+# Projekt: Nätverksverktyg Aktivitet 2
+
+
+
 def main():
     log = []
     total_validations = 0
