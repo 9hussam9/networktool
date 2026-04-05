@@ -9,7 +9,14 @@ def main():
         choice = input("Val (1-4): ")
         
         if choice == '1':
-            print("Validera IP-adress (kommer snart)")
+            ip = input("Ange IP-adress: ")
+            parts = ip.split('.')
+            
+            if len(parts) == 4 and all(part.isdigit() and 0 <= int(part) <= 255 for part in parts):
+                print(f"{ip} är en giltig IP-adress")
+            else:
+                print(f"{ip} är inte en giltig IP-adress")
+                
         elif choice == '2':
             print("Validera port (kommer snart)")
         elif choice == '3':
