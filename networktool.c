@@ -35,7 +35,18 @@ int main() {
                 printf("%s är inte en giltig IP-adress\n", ip);
             }
         } else if (choice == 2) {
-            printf("Validera port (kommer snart)\n");
+            int port;
+            printf("Ange port: ");
+            if (scanf("%d", &port) == 1) {
+                if (port >= 1 && port <= 65535) {
+                    printf("%d är en giltig port.\n", port);
+                } else {
+                    printf("%d är inte en giltig port.\n", port);
+                }
+            } else {
+                printf("Ogiltig inmatning.\n");
+                while(getchar() != '\n');
+            }
         } else if (choice == 3) {
             printf("Visa logg (kommer snart)\n");
         } else if (choice == 4) {
