@@ -18,7 +18,15 @@ def main():
                 print(f"{ip} är inte en giltig IP-adress")
                 
         elif choice == '2':
-            print("Validera port (kommer snart)")
+            port_input = input("Ange port: ")
+            if port_input.isdigit():
+                port = int(port_input)
+                if 1 <= port <= 65535:
+                    print(f"{port} är en giltig port.")
+                else:
+                    print(f"{port} är inte en giltig port.")
+            else:
+                print("Ogiltig inmatning, ange ett heltal.")
         elif choice == '3':
             print("Visa logg (kommer snart)")
         elif choice == '4':
