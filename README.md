@@ -26,10 +26,10 @@ Detta projekt testar hur man kollar IP-adresser och portar i två olika språk: 
 * **C:** Jag måste berätta för datorn exakt hur mycket plats jag behöver i förväg (t.ex. `char log[100][50]`). Om jag sparar för mycket kraschar programmet.
 
 ### 3. Köra koden
-* **Python:** Man bara kör filen direkt.
-* **C:** Man måste först "kompilera" koden (göra om den till en exe-fil) innan den går att använda.
+* **Python:**  Koden tolkas och körs rad för rad direkt när filen startas. Det gör det väldigt snabbt att skriva, testa och felsöka koden.
 
+* **C:** Koden måste först översättas (kompileras) av datorn till maskinkod innan den överhuvudtaget kan köras. Detta lägger till ett extra steg i utvecklingen, men resulterar ofta i ett mycket snabbare och mer effektivt program i slutändan.
 ---
 
 ## 🧠 Min tanke
-Python är bäst när man vill bygga något snabbt och enkelt. C är bättre om man vill ha total kontroll och förstå exakt hur datorn jobbar "under huven". Det var kul att se hur samma logik ser så olika ut i de två språken.
+Detta projekt tydliggjorde verkligen varför båda språken används i branschen idag. Python är överlägset bäst när man vill bygga och prototypa något snabbt, enkelt och läsbart. C är däremot det bättre valet när man behöver maximal prestanda, total kontroll över hårdvaran och vill förstå exakt hur datorn jobbar "under huven". Det var otroligt lärorikt att se hur exakt samma logik kan se så radikalt annorlunda ut beroende på vilket verktyg man väljer.
