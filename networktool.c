@@ -32,23 +32,36 @@ int main() {
                 char ip[20];
                 int o1, o2, o3, o4;
                 printf("Ange IP: ");
-                scanf("%s", ip);
+                
+                scanf("%19s", ip); 
+                
                 if (strcmp(ip, "0") == 0) break;
 
                 if (sscanf(ip, "%d.%d.%d.%d", &o1, &o2, &o3, &o4) == 4) {
                     if (o1 >= 0 && o1 <= 255 && o2 >= 0 && o2 <= 255 && 
                         o3 >= 0 && o3 <= 255 && o4 >= 0 && o4 <= 255) {
                         printf("-> %s%s ar GILTIG%s\n", GREEN, ip, RESET);
-                        sprintf(log[total_validations], "IP %s giltig", ip);
+                        if (total_validations < 100) {
+                            sprintf(log[total_validations], "IP %s giltig", ip);
+                        }
                     } else {
                         printf("-> %sFEL: Rackvidd 0-255.%s\n", RED, RESET);
-                        sprintf(log[total_validations], "IP %s ogiltig (range)", ip);
+                        if (total_validations < 100) {
+                            sprintf(log[total_validations], "IP %s ogiltig (range)", ip);
+                        }
                     }
                 } else {
                     printf("-> %s%s ar OGILTIG format%s\n", RED, ip, RESET);
-                    sprintf(log[total_validations], "IP %s ogiltig format", ip);
+                    if (total_validations < 100) {
+                        sprintf(log[total_validations], "IP %s ogiltig format", ip);
+                    }
                 }
-                total_validations++;
+                
+                if (total_validations < 100) {
+                    total_validations++;
+                } else {
+                    printf("%sVarning: Loggen ar full (max 100).%s\n", RED, RESET);
+                }
             }
         } else if (choice == 2) {
             printf("\n%s--- PORT VALIDERING ---%s", GREEN, RESET);
@@ -65,23 +78,35 @@ int main() {
                         else if (port == 22) service = "(SSH)";
                         
                         printf("-> %s%d %s ar GILTIG%s\n", GREEN, port, service, RESET);
-                        sprintf(log[total_validations], "Port %d %s giltig", port, service);
+                        if (total_validations < 100) {
+                            sprintf(log[total_validations], "Port %d %s giltig", port, service);
+                        }
                     } else {
                         printf("-> %sFEL: Rackvidd 1-65535.%s\n", RED, RESET);
-                        sprintf(log[total_validations], "Port %d ogiltig range", port);
+                        if (total_validations < 100) {
+                            sprintf(log[total_validations], "Port %d ogiltig range", port);
+                        }
                     }
                 } else {
                     printf("%sOgiltig inmatning.%s\n", RED, RESET);
                     while(getchar() != '\n'); 
                     continue;
                 }
-                total_validations++;
+                
+                if (total_validations < 100) {
+                    total_validations++;
+                } else {
+                    printf("%sVarning: Loggen ar full (max 100).%s\n", RED, RESET);
+                }
             }
         } else if (choice == 3) {
             printf("\n%s--- LOGG OCH STATISTIK ---%s\n", BLUE, RESET);
             printf("Totalt antal: %d\n", total_validations);
             for (int i = 0; i < total_validations; i++) {
                 printf("- %s\n", log[i]);
+            }
+            if (total_validations >= 100) {
+                printf("%sLoggen ar full.%s\n", YELLOW, RESET);
             }
         } else if (choice == 4) {
             printf("%sAvslutar Network Tool 2.0... Hejda!%s\n", YELLOW, RESET);

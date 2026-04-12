@@ -12,7 +12,6 @@ RED = '\033[91m'
 RESET = '\033[0m'
 
 log = []
-total_validations = 0
 
 while True:
     print(f"\n{BLUE}=== NETWORK TOOL 2.0 ==={RESET}")
@@ -31,7 +30,6 @@ while True:
             if ip == '0': break
             
             parts = ip.split('.')
-            total_validations += 1
             if len(parts) == 4 and all(p.isdigit() for p in parts):
                 numbers = [int(p) for p in parts]
                 if any(n > 255 for n in numbers):
@@ -51,7 +49,6 @@ while True:
             port_input = input("Ange Port: ")
             if port_input == '0': break
             
-            total_validations += 1
             if port_input.isdigit():
                 port = int(port_input)
                 service = ""
@@ -67,10 +64,11 @@ while True:
                     log.append(f"Port {port} ogiltig")
             else:
                 print(f"{RED}Ogiltig inmatning.{RESET}")
+                log.append(f"Port '{port_input}' ogiltig format")
 
     elif choice == '3':
         print(f"\n{BLUE}--- LOGG OCH STATISTIK ---{RESET}")
-        print(f"Totalt antal valideringar: {total_validations}")
+        print(f"Totalt antal valideringar: {len(log)}")
         for entry in log:
             print(f"- {entry}")
 
